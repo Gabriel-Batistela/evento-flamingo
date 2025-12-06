@@ -1,0 +1,219 @@
+/* --- Reset Básico (A "Funilaria") --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.content-section-header{
+    margin: 10px;
+    background-color: #ffffff;
+
+}
+
+.content-section-header img{
+    width: 200px;
+    display: flex;
+    justify-self: center;
+}
+
+/* --- O Efeito Parallax (Mágica 1) --- */
+.hero-section {
+    /* 1. Imagem de Fundo */
+    /* Peça para eles baixarem uma imagem de 'tech' (do Unsplash, Pexels) e colocar na pasta */
+    background-image: url('./img/backgroung-flamingo.avif');
+    /* 2. O Pulo do Gato */
+    background-attachment: fixed;
+    /* Isso congela o fundo */
+
+    /* 3. Ajustes de Cobertura */
+    height: 100vh;
+    /* 100% da altura da tela */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    /* 4. Textinho centralizado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: rgb(255, 255, 255);
+}
+
+.hero-text h1 {
+    font-size: 3.8rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding-bottom: 10px;
+    text-shadow: 2px 2px black;
+}
+
+.hero-text p {
+    font-size: 2.4rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 2px 2px rgb(0, 0, 0);
+}
+
+/* --- Seções de Conteúdo --- */
+.content-section {
+    padding: 80px 20px;
+    /* Isso 'corta' o conteúdo que vaza para fora, essencial para o slide-in */
+    overflow-x: hidden;
+    background-color: #be0000;
+}
+
+/* SEÇÃO CARD 1 */
+
+.card {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #f1f1f1;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    text-align: center;
+    font-family:Verdana, Geneva, Tahoma, sans-serif ;
+    font-size: 30px;
+    color: #8b0000;
+    padding-bottom: 30px;
+}
+
+.card p {
+    font-size: 24px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    padding-bottom: 25px;
+}
+
+/* SEÇÃO CARD 2 */
+
+
+.bg-dark {
+    background-color: #f4f4f4;
+}
+
+.bg-dark .card {
+    background-color: #8b0000;
+    color: white;
+}
+
+.bg-dark .card h2 {
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.bg-dark .card li {
+    font-size: 22px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    padding: 10px;
+}
+
+.bg-dark .card ul {
+    padding-left: 20px;
+}
+
+/* SECTION INSCRIÇÃO */
+
+.content-section-button{
+    padding: 80px 20px;
+    overflow-x: hidden;
+    background-color: #be0000;
+}
+
+.content-section-button h2{
+    padding-top: 10px;
+    font-size: 38px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    display: flex;
+    justify-content: center;
+}
+
+.content-section-button p{
+    font-size: 34px;
+    display: flex;
+    justify-content: center;
+}
+
+.content-section-button .card {
+    background-color: #ffffff;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+/* --- O Botão (CTA) --- */
+.cta-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 25px 10px;
+    background-color: #b60202;
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.cta-button:hover {
+    transform: scale(1.01);
+    background-color: #851010;
+    transition: ease 0.7s;
+}
+
+.content{
+    display: flex;
+    justify-content: space-around;
+}
+
+.content p{
+    text-align: center;  
+    justify-items: center; 
+    padding-top: 50px;
+    font-size: 40px;
+}
+
+.content img{
+    border-radius: 50%;
+}
+/* --- A Mágica do Scroll (Mágica 2) --- */
+
+/* * ESTADO INICIAL (Escondido)
+ * O elemento COMEÇA assim.
+*/
+.hidden {
+    opacity: 0;
+    /* 'transition' é a chave! Diz ao CSS para 'animar' qualquer mudança
+       que aconteça nessas propriedades (opacity, transform). */
+    transition: all 1s ease-out;
+}
+
+/* Modificadores de direção */
+.hidden-left {
+    transform: translateX(-100%);
+}
+
+.hidden-right {
+    transform: translateX(100%);
+}
+
+.hidden-fade {
+    /* Só precisa da 'opacity: 0' da classe .hidden principal */
+    transform: translateY(50px);
+    /* Bônus: sobe um pouquinho */
+}
+
+
+/* * ESTADO FINAL (Visível)
+ * Esta é a classe que o JavaScript vai ADICIONAR.
+*/
+.show {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+}
